@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.sitemakerr/mcp",
+  "description": "Agent-first website builder: 180 templates, preview HTML, R2 media upload, and live publish.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sitemakerr.com/mcp"
+    }
+  ]
+}
