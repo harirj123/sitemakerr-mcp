@@ -31,17 +31,17 @@ For authenticated site edits, R2 image uploads (`upload_media`), enquiries, and 
 }
 ```
 
-## Public tools (no auth required)
+## Public discovery tools (no auth required)
 
 - `list_categories` — list all 20 business categories
 - `list_templates` — filter 180 ready-made templates by `category` and `style`
-- `get_template_schema` — return pages, section types, theme, and starter JSON for any `templateId`
-- `preview_site` — validate custom section JSON against Zod schemas and return rendered preview HTML + a `/signup?template=...` claim link
 
-## Authenticated per-site tools
+## Authenticated per-site tools (`Authorization: Bearer sm_mcp_...`)
 
-Tokens default to least-privilege `["draft:read", "draft:write"]` with a 30-day expiry (max 90 days) and full audit logging:
+Tokens default to the `copywriter` preset (`["draft:read", "draft:write"]`) with a 30-day expiry (max 90 days) and full audit logging. Role presets: `reviewer`, `copywriter`, `media`, `builder`, `crm` (owner-only, 7-day TTL).
 
+- `get_template_schema` (`draft:read`) — return pages, section types, theme, and starter JSON for any `templateId` (60/hr)
+- `preview_site` (`draft:read`) — validate custom section JSON against Zod schemas and return rendered preview HTML (30/hr, 20/min per IP)
 - `get_site_state` (`draft:read`) — read site settings, pages, and sections
 - `update_site_content` (`draft:write`) — Zod-validated draft section updates and Tactile Artifact mode toggle (never publishes live)
 - `upload_media` (`media:write`) — upload JPG/PNG/WebP images (max 5 MB, SVG blocked, 20 uploads/hr) via `dataBase64` or public `https://` `sourceUrl`
