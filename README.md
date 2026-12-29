@@ -40,12 +40,14 @@ For authenticated site edits, R2 image uploads (`upload_media`), enquiries, and 
 
 ## Authenticated per-site tools
 
+Tokens default to least-privilege `["draft:read", "draft:write"]` with a 30-day expiry (max 90 days) and full audit logging:
+
 - `get_site_state` (`draft:read`) — read site settings, pages, and sections
-- `update_site_content` (`draft:write`) — Zod-validated draft section updates and Tactile Artifact mode toggle
-- `upload_media` (`media:write`) — upload JPG/PNG/WebP images (max 5 MB, SVG blocked) via `dataBase64` or public `https://` `sourceUrl`
-- `list_enquiries` (`leads:read`) — list recent form submissions
-- `publish_site` (`publish`) — publish live with version snapshot (requires `confirm: true`)
-- `rollback_version` (`publish`) — restore a prior published version snapshot
+- `update_site_content` (`draft:write`) — Zod-validated draft section updates and Tactile Artifact mode toggle (never publishes live)
+- `upload_media` (`media:write`) — upload JPG/PNG/WebP images (max 5 MB, SVG blocked, 20 uploads/hr) via `dataBase64` or public `https://` `sourceUrl`
+- `list_enquiries` (`leads:read`) — up to 20 recent form submissions (email/phone masked and messages truncated by default unless `includePii: true`)
+- `publish_site` (`publish`) — **owner approval only:** agents can never publish live directly; queues a pending request for the site owner (requires `confirm: true`)
+- `rollback_version` (`publish`) — **owner approval only:** queues a rollback request for the site owner
 
 ## Companion files
 

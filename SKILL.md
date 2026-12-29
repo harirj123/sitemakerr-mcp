@@ -16,11 +16,11 @@ Connect any MCP-compatible agent (Claude Code, Cursor, Codex, Antigravity) to `h
 
 ## Authenticated per-site tools (`Authorization: Bearer sm_mcp_...`)
 
-Mint a revocable, scoped token in SiteMakerr under `/api/admin/mcp/tokens`:
+Mint a revocable, scoped token in SiteMakerr under `/api/admin/mcp/tokens` (defaults to `["draft:read", "draft:write"]`, 30-day expiry):
 
 - `get_site_state` (`draft:read`)
-- `update_site_content` (`draft:write`) — Zod-validated draft updates & Tactile Artifact toggle
-- `upload_media` (`media:write`) — upload JPG/PNG/WebP images (max 5 MB, SVG blocked) via `dataBase64` or public `https://` `sourceUrl` into the site's R2 library
-- `list_enquiries` (`leads:read`)
-- `publish_site` (`publish`) — requires explicit `confirm: true`; snapshots previous version automatically
-- `rollback_version` (`publish`) — restore any prior published version snapshot
+- `update_site_content` (`draft:write`) — Zod-validated draft updates & Tactile Artifact toggle (never auto-publishes)
+- `upload_media` (`media:write`) — upload JPG/PNG/WebP images (max 5 MB, SVG blocked, 20/hr) via `dataBase64` or public `https://` `sourceUrl` into the site's R2 library
+- `list_enquiries` (`leads:read`) — up to 20 recent enquiries (masked by default unless `includePii: true`)
+- `publish_site` (`publish`) — agents can NEVER publish live directly; queues a pending publish request for owner approval (requires `confirm: true`)
+- `rollback_version` (`publish`) — queues a rollback request for owner approval
